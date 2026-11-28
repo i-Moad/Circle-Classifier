@@ -7,6 +7,12 @@ def relu(
   return np.maximum(0, scores)
 
 
+def relu_derivative(
+    scores: np.ndarray
+) -> np.ndarray:
+  return (scores > 0).astype(float)
+
+
 def sigmoid(
     scores: np.ndarray
   ) -> np.ndarray:
