@@ -5,12 +5,16 @@ from pathlib import Path
 
 
 # Configurations
-SEED = 96
+DATA_DIR = Path("data")
 
-SAMPLES = 10000
+SEED = 95
+
+NUM_OF_DATA_TO_GENERATE = 10000
 RADIUS = 0.5
 
-DATA_DIR = Path("data")
+TRAINING_DATA_PERCENTAGE = 0.70             # 70% - 70%
+VALIDATION_DATA_PERCENTAGE = 0.15           # 15% - 85%
+TESTING_DATA_PERCENTAGE = 0.15              # 15% - 100%
 
 
 def generate(
@@ -45,8 +49,8 @@ def split_dataset(
   # Calculate the split
   total = len(dataset)
 
-  training_data_end = int(total * 0.70)
-  validation_data_end = int(total * 0.85)
+  training_data_end = int(total * TRAINING_DATA_PERCENTAGE)
+  validation_data_end = int(total * (TRAINING_DATA_PERCENTAGE + VALIDATION_DATA_PERCENTAGE))
 
   # Spliting the dataset
   training_data = dataset.iloc[:training_data_end]
@@ -71,7 +75,10 @@ def save_data_as_csv(
 
 
 def main() -> None:
-  dataset = generate(samples=SAMPLES, radius=RADIUS)
+  dataset = generate(
+    samples=NUM_OF_DATA_TO_GENERATE,
+    radius=RADIUS
+  )
 
   training_data, validation_data, testing_data = split_dataset(dataset=dataset)
 
