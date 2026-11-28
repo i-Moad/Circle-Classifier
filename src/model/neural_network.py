@@ -2,6 +2,7 @@ import numpy as np
 import time
 
 from datetime import timedelta
+from pathlib import Path
 
 from src.model.activations import relu, relu_derivative, sigmoid
 from src.model.losses import binary_cross_entropy
@@ -173,3 +174,19 @@ class NeuralNetwork:
 
     elapsed_time = time.perf_counter() - start_time
     print(f"\n[TRAINING COMPLETE] Duration: {timedelta(seconds=int(elapsed_time))}")
+
+
+  def save(
+      self,
+      filepath: Path
+  ) -> None:
+    np.savez(
+      filepath,
+      weights_1=self._weights_1,
+      biases_1=self._biases_1,
+      weights_2=self._weights_2,
+      biases_2=self._biases_2
+    )
+
+    print(f"[INFO] Model saved to {filepath}")
+

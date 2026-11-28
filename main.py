@@ -7,6 +7,7 @@ from src.model.neural_network import NeuralNetwork
 
 # Configurations
 DATA_DIR = Path("data")
+MODEL_PATH = Path("models")
 
 EPOCHS = 100000
 LEARNING_RATE = 0.01
@@ -19,7 +20,7 @@ OUTPUT_SIZE = 1
 def main() -> None:
   training_data: pd.DataFrame = pd.read_csv(DATA_DIR / "training_data.csv")
   validation_data: pd.DataFrame = pd.read_csv(DATA_DIR / "validation_data.csv")
-  tresting_data: pd.DataFrame = pd.read_csv(DATA_DIR / "testing_data.csv")
+  testing_data: pd.DataFrame = pd.read_csv(DATA_DIR / "testing_data.csv")
 
   points_for_training: np.ndarray = training_data[["x", "y"]].to_numpy()
   is_outside_for_training: np.ndarray = training_data["is_outside"].to_numpy().reshape(-1, 1)
@@ -27,16 +28,16 @@ def main() -> None:
   points_for_validation: np.ndarray = validation_data[["x", "y"]].to_numpy()
   is_outside_for_validation: np.ndarray = validation_data["is_outside"].to_numpy().reshape(-1, 1)
 
-  points_for_testing: np.ndarray = tresting_data[["x", "y"]].to_numpy()
-  is_outside_for_testing: np.ndarray = tresting_data["is_outside"].to_numpy().reshape(-1, 1)
+  points_for_testing: np.ndarray = testing_data[["x", "y"]].to_numpy()
+  is_outside_for_testing: np.ndarray = testing_data["is_outside"].to_numpy().reshape(-1, 1)
 
-  neural_network = NeuralNetwork(
+  model = NeuralNetwork(
     input_size=INPUT_SIZE,
     hidden_size=HIDDEN_SIZE,
     output_size=OUTPUT_SIZE
   )
 
-  neural_network.train(
+  model.train(
     training_inputs=points_for_training,
     training_correct_answers=is_outside_for_training,
     validation_inputs=points_for_validation,
@@ -45,10 +46,13 @@ def main() -> None:
     epochs=EPOCHS
   )
 
-  neural_network.test(
+  model.test(
     inputs=points_for_testing,
     correct_answers=is_outside_for_testing,
   )
+
+  MODEL_PATH.mkdir(exist_ok=True)
+  model.save(MODEL_PATH / "circle_classifier.npz")
 
 if __name__ == "__main__":
   main()
