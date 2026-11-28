@@ -60,7 +60,7 @@ def save_data_as_csv(
     training_data: pd.DataFrame,
     validation_data: pd.DataFrame,
     testing_data: pd.DataFrame
-):
+) -> None:
   DATA_DIR.mkdir(exist_ok=True)
 
   training_data.to_csv(DATA_DIR / "training_data.csv", index=False)
@@ -70,7 +70,7 @@ def save_data_as_csv(
   print("[INFO] Datasets saved successfully!")
 
 
-def main():
+def main() -> None:
   dataset = generate(samples=SAMPLES, radius=RADIUS)
 
   training_data, validation_data, testing_data = split_dataset(dataset=dataset)
