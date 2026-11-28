@@ -1,4 +1,4 @@
-# Circle Classifier — Neural Network from Scratch
+# Circle Classifier
 
 A binary classification neural network built from scratch using **Python and NumPy**. The project trains a neural network to classify 2D points as either inside or outside a circle.
 
