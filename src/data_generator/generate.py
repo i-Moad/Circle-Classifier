@@ -7,7 +7,7 @@ from pathlib import Path
 # Configurations
 DATA_DIR = Path("data")
 
-SEED = 95
+SEED = 96
 
 NUM_OF_DATA_TO_GENERATE = 10000
 RADIUS = 0.5

@@ -9,7 +9,7 @@ from src.model.neural_network import NeuralNetwork
 DATA_DIR = Path("data")
 MODEL_PATH = Path("models")
 
-EPOCHS = 100000
+EPOCHS = 10000
 LEARNING_RATE = 0.01
 
 INPUT_SIZE = 2
