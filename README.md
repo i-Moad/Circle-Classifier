@@ -78,8 +78,14 @@ Follow these steps to install and run the project locally.
 
 ```bash
 git clone https://github.com/i-moad/circle-classifier.git
+```
+```bash
 cd circle-classifier
-python -m venv .venv
+```
+```bash
+py -m venv .venv
+```
+```bash
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
